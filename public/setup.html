@@ -22,7 +22,8 @@
     input, select { width: 100%; font: inherit; color: var(--texto); background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 12px; }
     input:focus, select:focus { outline: 2px solid var(--acento); outline-offset: -1px; }
     .fila { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    @media (max-width: 560px) { .fila { grid-template-columns: 1fr; } }
+    .fila.cuatro { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+    @media (max-width: 560px) { .fila, .fila.cuatro { grid-template-columns: 1fr; } }
     label.chico { display: block; font-size: 12px; color: var(--suave); margin-bottom: 4px; font-weight: 600; }
     button { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; background: var(--acento); color: var(--fondo); }
     button.sec { background: transparent; color: var(--texto); border: 1px solid var(--borde); }
@@ -39,7 +40,7 @@
   <div class="contenedor">
     <div>
       <h1>Configurá tu grilla</h1>
-      <p class="sub">Tres pasos. Al final copiás un link y lo pegás en Notion.</p>
+      <p class="sub">Cinco pasos. Al final copiás tus links y los pegás en Notion.</p>
 
       <div class="paso">
         <h2><span class="num">1</span>Link de tu calendario</h2>
@@ -59,26 +60,46 @@
 
       <div class="paso">
         <h2><span class="num">3</span>Elegí cliente y estilo</h2>
-        <p class="ayuda">Un link por cliente. Repetí este paso para cada una.</p>
-        <div class="fila">
+        <p class="ayuda">Un link por cliente. Repetí desde acá para cada una.</p>
+        <div class="fila cuatro">
           <div><label class="chico" for="cliente">Cliente</label>
             <select id="cliente"><option value="">Todos / una sola cuenta</option></select></div>
           <div><label class="chico" for="filas">Posts</label>
             <select id="filas"><option value="3">9 posts</option><option value="4">12 posts</option></select></div>
+          <div><label class="chico" for="cols">Columnas</label>
+            <select id="cols"><option value="3">3 (celular)</option><option value="5">5 (compu)</option></select></div>
           <div><label class="chico" for="tema">Tema</label>
             <select id="tema"><option value="auto">Automático</option><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select></div>
         </div>
-        <p class="ayuda" style="margin:14px 0 6px">Tu link para Notion:</p>
-        <div class="resultado">
-          <input id="link" readonly>
-          <button id="copiar">Copiar</button>
+      </div>
+
+      <div class="paso">
+        <h2><span class="num">4</span>Tu link de editora</h2>
+        <p class="ayuda">Para vos. Con este link podés arrastrar posts y cambiar fechas. Por seguridad, escribí los últimos 6 caracteres de tu token de Notion.</p>
+        <div class="resultado" style="margin-bottom:10px">
+          <input id="final" placeholder="Últimos 6 caracteres del token" autocomplete="off" maxlength="12" style="font-family:ui-monospace,Menlo,monospace">
+          <button id="crear-editora" class="sec">Crear</button>
         </div>
-        <p class="msg" id="msg-copia"></p>
+        <div class="resultado">
+          <input id="link-editora" readonly placeholder="Primero completá los pasos 1 a 3">
+          <button data-copiar="link-editora">Copiar</button>
+        </div>
+        <p class="msg" id="msg-editora"></p>
+      </div>
+
+      <div class="paso">
+        <h2><span class="num">5</span>El link de tu clienta</h2>
+        <p class="ayuda">Para pegar en la página que ve tu clienta. Puede ver los posts y aprobarlos o pedir cambios. No puede mover nada.</p>
+        <div class="resultado">
+          <input id="link-clienta" readonly>
+          <button data-copiar="link-clienta">Copiar</button>
+        </div>
+        <p class="msg" id="msg-clienta"></p>
       </div>
     </div>
 
     <div class="vista">
-      <p>Vista previa</p>
+      <p>Vista previa <span id="previa-modo"></span></p>
       <iframe id="previa" title="Vista previa de la grilla"></iframe>
     </div>
   </div>
@@ -88,27 +109,42 @@
     const limpiarId = (v) => {
       if (!v) return "";
       const m = v.split("?")[0].split("#")[0].replace(/-/g, "").match(/[0-9a-f]{32}(?!.*[0-9a-f]{32})/i);
-      return m ? m[0] : "";
+      return m ? m[0].toLowerCase() : "";
     };
+    let k = "";
+    let kDe = "";
 
-    function armarLink() {
+    function base() {
       const q = new URLSearchParams();
       const cal = limpiarId($("cal").value), perfil = limpiarId($("perfil").value);
       if (cal) q.set("cal", cal);
       if (perfil) q.set("perfil", perfil);
       if ($("cliente").value) q.set("cliente", $("cliente").value);
       if ($("filas").value === "4") q.set("filas", "4");
+      if ($("cols").value === "5") q.set("cols", "5");
       if ($("tema").value !== "auto") q.set("tema", $("tema").value);
-      const link = location.origin + "/" + (q.toString() ? "?" + q : "");
-      $("link").value = link;
-      return link;
+      return q;
+    }
+    const aLink = (q) => location.origin + "/" + (q.toString() ? "?" + q : "");
+
+    function armarLinks() {
+      const cal = limpiarId($("cal").value);
+      if (kDe !== cal) k = "";
+      const qc = base(); qc.set("modo", "clienta");
+      $("link-clienta").value = cal ? aLink(qc) : "";
+      const qe = base(); if (k) qe.set("k", k);
+      $("link-editora").value = cal && k ? aLink(qe) : "";
+      return { editora: $("link-editora").value, clienta: $("link-clienta").value, sinClave: aLink(base()) };
     }
 
     let timer;
     function actualizar() {
-      armarLink();
+      const l = armarLinks();
       clearTimeout(timer);
-      timer = setTimeout(() => { $("previa").src = $("link").value; }, 400);
+      timer = setTimeout(() => {
+        $("previa").src = l.editora || l.clienta || l.sinClave;
+        $("previa-modo").textContent = l.editora ? "(editora)" : l.clienta ? "(clienta)" : "(demo)";
+      }, 400);
     }
 
     async function probar() {
@@ -137,16 +173,40 @@
       }
     }
 
+    async function crearEditora() {
+      const msg = $("msg-editora");
+      const cal = limpiarId($("cal").value);
+      if (!cal) { msg.className = "msg mal"; msg.textContent = "Primero pegá el link del calendario (paso 1)."; return; }
+      msg.className = "msg"; msg.textContent = "Verificando…";
+      try {
+        const res = await fetch("/api/notion", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ accion: "clave", cal, final: $("final").value.trim() }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.mensaje);
+        k = data.k; kDe = cal;
+        msg.className = "msg ok"; msg.textContent = "Listo. Este link es SOLO para vos: no lo compartas.";
+        actualizar();
+      } catch (e) {
+        msg.className = "msg mal"; msg.textContent = e.message || "No pude verificar.";
+      }
+    }
+
     ["cal", "perfil"].forEach((id) => $(id).addEventListener("input", actualizar));
-    ["cliente", "filas", "tema"].forEach((id) => $(id).addEventListener("change", actualizar));
+    ["cliente", "filas", "cols", "tema"].forEach((id) => $(id).addEventListener("change", actualizar));
     $("probar").addEventListener("click", probar);
-    $("copiar").addEventListener("click", async () => {
-      const link = armarLink();
-      try { await navigator.clipboard.writeText(link); }
-      catch { $("link").select(); document.execCommand("copy"); }
-      $("msg-copia").className = "msg ok";
-      $("msg-copia").textContent = "Copiado. En Notion escribí /embed y pegalo.";
-    });
+    $("crear-editora").addEventListener("click", crearEditora);
+    $("final").addEventListener("keydown", (e) => { if (e.key === "Enter") crearEditora(); });
+    document.querySelectorAll("[data-copiar]").forEach((b) => b.addEventListener("click", async () => {
+      const input = $(b.dataset.copiar);
+      const msg = $(b.dataset.copiar === "link-editora" ? "msg-editora" : "msg-clienta");
+      if (!input.value) { msg.className = "msg mal"; msg.textContent = "Todavía no hay link: completá los pasos anteriores."; return; }
+      try { await navigator.clipboard.writeText(input.value); }
+      catch { input.select(); document.execCommand("copy"); }
+      msg.className = "msg ok";
+      msg.textContent = "Copiado. En Notion escribí /embed y pegalo.";
+    }));
     actualizar();
   </script>
 </body>

@@ -67,7 +67,8 @@
     <li>En Notion, abajo a la izquierda: <b>Configuración</b> y después <b>Conexiones</b>.</li>
     <li>Tocá <b>Agregar conexión</b> y elegí <b>Conexión para desarrolladores</b> (la de las llaves { }). NO la de MCP.</li>
     <li>Se abre la página de desarrolladores. Tocá <b>Nueva integración</b>.</li>
-    <li>Nombre: <span class="k">Grilla IG</span>. Espacio de trabajo: el tuyo. Tipo: <b>Interna</b>. Guardar.</li>
+    <li>Elegí <b>Token de API</b> (no OAuth). Nombre: <span class="k">Grilla IG</span>. Espacio de trabajo: el tuyo. Guardar.</li>
+    <li>En <b>Capacidades</b> dejá tildados <b>Leer contenido</b> y <b>Actualizar contenido</b>. El segundo hace falta para arrastrar posts y para que tu clienta apruebe.</li>
     <li>Copiá el <b>Secreto de integración interna</b> (empieza con <code>ntn_</code>). Guardalo en una nota, lo usás en el paso 4.</li>
   </ol>
   <div class="nota">Ese secreto es como una contraseña. No lo compartas ni lo pegues en Notion.</div>
@@ -101,18 +102,21 @@
     <li>En Notion, abrí la base Calendario: <b>···</b> arriba a la derecha y <b>Copiar link a la vista</b>. Pegalo en el paso 1.</li>
     <li>Lo mismo con la base Perfil, en el paso 2.</li>
     <li>Tocá <b>Probar conexión</b>. Tiene que decir "Conectado".</li>
-    <li>Elegí cliente, cantidad de posts y tema. La vista previa se actualiza sola.</li>
-    <li>Tocá <b>Copiar</b>.</li>
+    <li>Elegí cliente, cantidad de posts, columnas y tema. La vista previa se actualiza sola.</li>
+    <li><b>Link editora</b> (paso 4): escribí los últimos 6 caracteres de tu token y tocá <b>Crear</b>. Este link es SOLO para vos: con él arrastrás posts y cambiás fechas.</li>
+    <li><b>Link clienta</b> (paso 5): ese va en la página que ve tu clienta. Puede ver todo y aprobar, pero no mover nada.</li>
   </ol>
-  <figure><img src="capturas/06-setup.png" alt="Página de configuración"><figcaption>Pegás dos links, probás, elegís y copiás.</figcaption></figure>
+  <figure><img src="capturas/06-setup.png" alt="Página de configuración"><figcaption>Pegás dos links, probás, elegís y copiás tus dos links.</figcaption></figure>
+  <div class="nota">Lo honesto: no hay usuario ni contraseña. Quien tenga el link de clienta puede aprobar posts de ESE calendario y nada más. El link editora no lo compartas.</div>
 
   <h2><span class="n">6</span>Pegalo en Notion</h2>
   <p class="tiempo">1 minuto</p>
   <ol>
-    <li>En la página de tu calendario escribí <code>/embed</code> y Enter.</li>
+    <li>En la página de tu calendario escribí <code>/embed</code> y Enter. Ahí va tu <b>link editora</b>.</li>
     <li>Pegá el link y tocá <b>Insertar enlace</b>.</li>
     <li>Arrastrá el bloque al costado del calendario para tenerlos en dos columnas.</li>
     <li>Estirá el bloque desde el borde de abajo hasta que se vea la grilla entera.</li>
+    <li>En la página que compartís con tu clienta, hacé lo mismo con el <b>link clienta</b>.</li>
   </ol>
 
   <h2><span class="n">7</span>Una grilla para cada cliente</h2>
@@ -130,16 +134,29 @@
   <table>
     <tr><th>Querés</th><th>Hacés</th></tr>
     <tr><td>Ver un post nuevo</td><td>Subí la imagen en <b>Portada</b> y tocá <b>Refresh</b>.</td></tr>
-    <tr><td>Cambiar el orden</td><td>Cambiá la <b>Fecha</b>. El más nuevo va arriba.</td></tr>
-    <tr><td>Fijar un post</td><td>Tildá <b>Fijado</b>. Hasta 3. Destildalo para sacarlo.</td></tr>
-    <tr><td>Ver 12 en vez de 9</td><td>Tocá <b>12</b> arriba del widget.</td></tr>
-    <tr><td>Modo oscuro</td><td>Tocá la luna.</td></tr>
+    <tr><td>Usar Canva o un link</td><td>Pegá el link en <b>Link visual</b>. En Canva: Compartir, "Cualquiera con el enlace".</td></tr>
+    <tr><td>Cambiar el orden</td><td><b>Arrastrá</b> el post a su lugar. Las fechas se reparten solas en Notion. En celular: mantené apretado y arrastrá.</td></tr>
+    <tr><td>Fijar un post</td><td>Tildá <b>Fijado</b>. Hasta 3. Los fijados no se arrastran.</td></tr>
+    <tr><td>Ver el post completo</td><td>Tocalo: se abre en grande con el copy. Si es carrusel, pasás las fotos. Si es video, se reproduce.</td></tr>
+    <tr><td>Aprobar o pedir cambios</td><td>Abrí el post y tocá <b>Aprobar</b> o <b>Pedir cambios</b> (con nota). Queda en Notion.</td></tr>
+    <tr><td>Ver qué falta revisar</td><td>Usá el <b>filtro</b> de arriba: "Por revisar". Puntito amarillo = por revisar, verde = aprobado, rojo = cambios.</td></tr>
+    <tr><td>Reels, Stories, Pilares</td><td>Usá las pestañas debajo de las destacadas. Las stories no aparecen en la grilla.</td></tr>
+    <tr><td>12 posts, 5 columnas, modo oscuro</td><td>Tocá el botón de ajustes (al lado del filtro).</td></tr>
+    <tr><td>Planear más adelante</td><td>Tocá <b>Ver más</b> abajo de la grilla. Hasta 60 posts.</td></tr>
     <tr><td>Cambiar bio, foto o destacadas</td><td>Editá la fila en <b>Perfil</b> y tocá Refresh.</td></tr>
-    <tr><td>Abrir un post</td><td>Tocalo en la grilla: abre su página de Notion.</td></tr>
   </table>
   <div class="par">
+    <figure><img src="capturas/08-modal.png" alt="Post abierto con aprobación"><figcaption>Post abierto: copy, carrusel y aprobación</figcaption></figure>
+    <figure><img src="capturas/12-modal-celular.png" alt="Post abierto en celular"><figcaption>Lo mismo en el celular</figcaption></figure>
+  </div>
+  <div class="par">
+    <figure><img src="capturas/09-pilares.png" alt="Pestaña pilares"><figcaption>Pestaña Pilares: tu mezcla de contenido de un vistazo</figcaption></figure>
+    <figure><img src="capturas/10-stories.png" alt="Pestaña stories"><figcaption>Pestaña Stories</figcaption></figure>
+  </div>
+  <figure><img src="capturas/11-cinco-columnas.png" alt="Vista de 5 columnas"><figcaption>Vista Compu, 5 columnas</figcaption></figure>
+  <div class="par">
     <figure><img src="capturas/03-oscuro-12.png" alt="Modo oscuro con 12 posts"><figcaption>Modo oscuro, 12 posts</figcaption></figure>
-    <figure><img src="capturas/02-claro-9.png" alt="Modo claro con 9 posts"><figcaption>Modo claro, 9 posts</figcaption></figure>
+    <figure><img src="capturas/04-otro-cliente.png" alt="Vista clienta"><figcaption>Vista clienta: ve y aprueba, no mueve</figcaption></figure>
   </div>
 
   <h2><span class="n">9</span>Si algo no anda</h2>
@@ -150,6 +167,10 @@
     <tr><td>"No es una base de datos"</td><td>Copiaste el link de la página, no de la base. Abrí la base y usá "Copiar link a la vista".</td></tr>
     <tr><td>"Imagen vencida"</td><td>Notion renueva las imágenes cada hora. Tocá Refresh.</td></tr>
     <tr><td>Un post no aparece</td><td>Le falta la Portada o el Cliente está escrito distinto.</td></tr>
+    <tr><td>"Tu integración no puede editar"</td><td>En Notion: Configuración, Conexiones, Grilla IG, Capacidades: tildá "Actualizar contenido".</td></tr>
+    <tr><td>"Este link es de solo lectura"</td><td>Estás en un link sin clave de editora. Armá el link editora en /setup.html (paso 4).</td></tr>
+    <tr><td>"Falta la columna Aprobación"</td><td>Agregá en tu calendario una columna Selección llamada Aprobación.</td></tr>
+    <tr><td>Canva no se ve</td><td>En Canva: Compartir, "Cualquiera con el enlace puede ver". Pegá ese link.</td></tr>
     <tr><td>El perfil sale vacío</td><td>El nombre del cliente en Perfil tiene que ser igual al del Calendario.</td></tr>
   </table>
   <figure><img src="capturas/05-error.png" alt="Ejemplo de mensaje de error"><figcaption>Los errores aparecen arriba, en rojo, y dicen qué hacer.</figcaption></figure>
@@ -163,8 +184,15 @@
     <tr><td>Portada</td><td>Archivos</td><td>La imagen de la grilla</td></tr>
     <tr><td>Cliente</td><td>Selección</td><td>Separa grillas</td></tr>
     <tr><td>Fijado</td><td>Casilla</td><td>Fija arriba (máx. 3)</td></tr>
-    <tr><td>Tipo</td><td>Selección</td><td>Post, Carrusel o Reel</td></tr>
+    <tr><td>Tipo</td><td>Selección</td><td>Post, Carrusel, Reel o Story</td></tr>
+    <tr><td>Estado</td><td>Estado o Selección</td><td>Para el filtro (Idea, En diseño, Listo)</td></tr>
+    <tr><td>Copy</td><td>Texto</td><td>El texto del post. Se ve al abrirlo</td></tr>
+    <tr><td>Pilar</td><td>Selección</td><td>Pestaña Pilares. Usa el color de Notion</td></tr>
+    <tr><td>Link visual</td><td>URL</td><td>Imagen, video o Canva, sin subir archivo</td></tr>
+    <tr><td>Aprobación</td><td>Selección</td><td>Por revisar, Aprobado o Cambios</td></tr>
+    <tr><td>Nota clienta</td><td>Texto</td><td>Lo que escribe tu clienta</td></tr>
   </table>
+  <p>Portada acepta varias imágenes (carrusel) y videos (mp4, mov, webm). La primera imagen es la tapa.</p>
   <h3>Perfil</h3>
   <table>
     <tr><th>Columna</th><th>Tipo</th><th>Para qué</th></tr>
